@@ -27,7 +27,7 @@ function FilterBar({
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [setOpen]);
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col md:flex-row items-stretch md:items-center gap-4">
@@ -80,7 +80,10 @@ function FilterBar({
         </li>
       </ul>
 
-      <div ref={ref} className="relative w-fit  bg-gray-100 rounded-lg p-3">
+      <div
+        ref={ref}
+        className="relative w-fit  bg-gray-100 rounded-lg px-3 py-3 "
+      >
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}

@@ -61,12 +61,17 @@ function TodoItem({
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState(value);
-  const categoryInfo = categoryConfig[category];
-  const priorityInfo = priorityConfig[priority];
+  const categoryInfo = categoryConfig[category] ?? categoryConfig.other;
+  const priorityInfo = priorityConfig[priority] ?? priorityConfig.low;
+
+  // Normalize dates: props could be Date or ISO strings depending on state/serialization
+  const createdAtDate = createdAt ? new Date(createdAt) : new Date();
+  const dueDateDate = dueDate ? new Date(dueDate) : null;
 
   function getTimeAgo(date) {
     const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
+    const d = date instanceof Date ? date : new Date(date);
+    const diffMs = now.getTime() - d.getTime();
     const diffMins = Math.floor(diffMs / 60000);
     const diffHours = Math.floor(diffMs / 3600000);
     const diffDays = Math.floor(diffMs / 86400000);
@@ -80,7 +85,8 @@ function TodoItem({
   }
   function formatDate(date) {
     const now = new Date();
-    const diffTime = date.getTime() - now.getTime();
+    const d = date instanceof Date ? date : new Date(date);
+    const diffTime = d.getTime() - now.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
     if (diffDays < 0) return "Просрочено";
@@ -100,7 +106,7 @@ function TodoItem({
     setEditValue(value);
     setIsEditing(false);
   }
-  const isOverdue = dueDate && !completed && new Date() > dueDate;
+  const isOverdue = dueDateDate && !completed && new Date() > dueDateDate;
   return (
     <li className="bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all group overflow-hidden">
       <div className="p-4">
@@ -174,13 +180,13 @@ function TodoItem({
                   }`}
                 >
                   <Calendar className="w-3 h-3" />
-                  {formatDate(dueDate)}
+                  {formatDate(dueDateDate)}
                 </span>
               )}
 
               <span className="flex items-center gap-1 text-xs text-gray-400">
                 <Clock className="w-3 h-3" />
-                {getTimeAgo(createdAt)}
+                {getTimeAgo(createdAtDate)}
               </span>
             </div>
           </div>

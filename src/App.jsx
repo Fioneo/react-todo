@@ -52,7 +52,7 @@ function App() {
         todo.value.toLowerCase().includes(searchQuery.toLowerCase())
       );
     }
-    const sorted = filtered.sort((a, b) => {
+    const sorted = [...filtered].sort((a, b) => {
       switch (sortBy) {
         case "newest":
           return b.createdAt.getTime() - a.createdAt.getTime();
