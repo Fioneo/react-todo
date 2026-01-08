@@ -3,14 +3,29 @@ import Header from "./components/Header";
 import TodoInput from "./components/TodoInput";
 import FilterBar from "./components/FilterBar";
 import TodoList from "./components/TodoList";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function App() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState(() => {
+    const saved = localStorage.getItem("todos");
+    if (!saved) return [];
+    try {
+      const parsed = JSON.parse(saved);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      console.error("Failed to parse todos from localStorage:", e);
+      return [];
+    }
+  });
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("all");
   const [sortBy, setSortBy] = useState("newest");
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos]);
+
   function getItem({ value, category, priority, dueDate }) {
     setTodos((prev) => [
       ...prev,
@@ -19,9 +34,9 @@ function App() {
         value,
         category,
         priority,
-        dueDate: dueDate ? new Date(dueDate) : null,
         completed: false,
-        createdAt: new Date(),
+        createdAt: Date.now(),
+        dueDate: dueDate ? new Date(dueDate).getTime() : null,
       },
     ]);
   }
@@ -39,12 +54,12 @@ function App() {
     );
   }
   function getSortandFiltered() {
-    let filtered = todos;
+    let filtered = [...todos];
     if (filter === "active") {
-      filtered = todos.filter((t) => !t.completed);
+      filtered = filtered.filter((t) => !t.completed);
     }
     if (filter === "completed") {
-      filtered = todos.filter((t) => t.completed);
+      filtered = filtered.filter((t) => t.completed);
     }
 
     if (searchQuery) {
@@ -55,9 +70,9 @@ function App() {
     const sorted = [...filtered].sort((a, b) => {
       switch (sortBy) {
         case "newest":
-          return b.createdAt.getTime() - a.createdAt.getTime();
+          return b.createdAt - a.createdAt;
         case "oldest":
-          return a.createdAt.getTime() - b.createdAt.getTime();
+          return a.createdAt - b.createdAt;
         case "priority": {
           const priorityOrder = { high: 3, medium: 2, low: 1 };
           return priorityOrder[b.priority] - priorityOrder[a.priority];
@@ -65,7 +80,7 @@ function App() {
         case "dueDate":
           if (!a.dueDate) return 1;
           if (!b.dueDate) return -1;
-          return a.dueDate.getTime() - b.dueDate.getTime();
+          return a.dueDate - b.dueDate;
         default:
           return 0;
       }

@@ -64,7 +64,6 @@ function TodoItem({
   const categoryInfo = categoryConfig[category] ?? categoryConfig.other;
   const priorityInfo = priorityConfig[priority] ?? priorityConfig.low;
 
-  // Normalize dates: props could be Date or ISO strings depending on state/serialization
   const createdAtDate = createdAt ? new Date(createdAt) : new Date();
   const dueDateDate = dueDate ? new Date(dueDate) : null;
 

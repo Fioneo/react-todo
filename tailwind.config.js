@@ -4,7 +4,6 @@ module.exports = {
   theme: {
     extend: {
       screens: {
-        // add an extra-small breakpoint for better mobile-first control
         xs: "375px",
       },
       container: {
