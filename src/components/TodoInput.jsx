@@ -44,20 +44,20 @@ function TodoInput({ getItem }) {
     <div className="flex flex-col p-4 gap-4 bg-white rounded-2xl shadow-lg border border-gray-100">
       <form
         action=""
-        className="flex gap-3 flex-wrap md:flex-nowrap"
+        className="flex flex-col sm:flex-row gap-3"
         onSubmit={onsubmit}
       >
         <input
           type="text"
           placeholder="Добавить новую задачу..."
-          className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          className="min-w-0 flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           value={value}
           onFocus={() => setInputState(true)}
           onChange={(e) => setInputValue(e.target.value)}
         />
         <button
           type="submit"
-          className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all flex items-center gap-2 shadow-lg shadow-purple-200"
+          className="px-6 py-3 w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all flex items-center justify-center gap-2 shadow-lg shadow-purple-200"
         >
           <Plus className="w-5 h-5" />
           Добавить

@@ -102,7 +102,7 @@ function TodoItem({
   }
   const isOverdue = dueDate && !completed && new Date() > dueDate;
   return (
-    <li className="bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all group ">
+    <li className="bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all group overflow-hidden">
       <div className="p-4">
         <div className="flex items-start gap-3">
           <button
@@ -116,9 +116,9 @@ function TodoItem({
           >
             {completed && <Check className="w-3 h-3 text-white" />}
           </button>
-          <div className="flex-1 flex flex-col gap-2">
+          <div className="flex-1 min-w-0 flex flex-col gap-2">
             {isEditing ? (
-              <div className="flex gap-2 mb-2">
+              <div className="flex flex-col sm:flex-row gap-2 mb-2">
                 <input
                   type="text"
                   value={editValue}
@@ -130,24 +130,26 @@ function TodoItem({
                   className="flex-1 px-3 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                   autoFocus
                 />
-                <button
-                  onClick={handleSaveEdit}
-                  className="px-3 py-1 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
-                >
-                  <Check className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={handleCancelEdit}
-                  className="px-3 py-1 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                <div className="flex gap-2">
+                  <button
+                    onClick={handleSaveEdit}
+                    className="px-3 py-1 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors w-fit"
+                  >
+                    <Check className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={handleCancelEdit}
+                    className="px-3 py-1 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors w-fit"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             ) : (
               <span
                 className={`${
                   completed ? "line-through text-gray-500" : "text-gray-900"
-                }`}
+                } block truncate`}
               >
                 {value}
               </span>
@@ -182,7 +184,7 @@ function TodoItem({
               </span>
             </div>
           </div>
-          <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="flex gap-1 flex-shrink-0 items-start sm:items-center lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
             <button
               type="button"
               className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"

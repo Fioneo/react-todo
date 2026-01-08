@@ -79,7 +79,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50">
-      <div className="flex flex-col gap-8 py-8 mx-auto max-w-4xl px-4">
+      <div className="flex flex-col gap-6 py-6 mx-auto max-w-3xl md:max-w-4xl px-4 sm:px-6">
         <Header
           activeTodos={activeTodos}
           allTodos={allTodos}

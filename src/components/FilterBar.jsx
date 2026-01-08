@@ -30,22 +30,22 @@ function FilterBar({
   }, []);
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex items-center gap-4 flex-wrap md:flex-nowrap">
-      <div className="relative flex-1">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col md:flex-row items-stretch md:items-center gap-4">
+      <div className="relative flex-1 w-full">
         <input
           type="text"
           placeholder="Поиск задач..."
-          className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 min-w-[200px]"
+          className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 min-w-[120px]"
           onInput={(e) => setSearchQuery(e.target.value)}
         />
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
       </div>
 
-      <ul className="flex gap-1 bg-gray-100 p-1 rounded-lg ">
+      <ul className="flex gap-1 bg-gray-100 p-1 rounded-lg w-fit flex-row">
         <li>
           <button
             onClick={() => setFilter("all")}
-            className={`px-4 py-2 rounded-md text-sm transition-all ${
+            className={`px-3 sm:px-4 py-2 rounded-md text-sm transition-all ${
               filter === "all"
                 ? "bg-white text-gray-900 shadow-sm"
                 : "text-gray-600 hover:text-gray-900"
@@ -57,7 +57,7 @@ function FilterBar({
         <li>
           <button
             onClick={() => setFilter("active")}
-            className={`px-4 py-2 rounded-md text-sm transition-all ${
+            className={`px-3 sm:px-4 py-2 rounded-md text-sm transition-all ${
               filter === "active"
                 ? "bg-white text-gray-900 shadow-sm"
                 : "text-gray-600 hover:text-gray-900"
@@ -69,7 +69,7 @@ function FilterBar({
         <li>
           <button
             onClick={() => setFilter("completed")}
-            className={`px-4 py-2 rounded-md text-sm transition-all ${
+            className={`px-3 sm:px-4 py-2 rounded-md text-sm transition-all ${
               filter === "completed"
                 ? "bg-white text-gray-900 shadow-sm"
                 : "text-gray-600 hover:text-gray-900"
@@ -80,7 +80,7 @@ function FilterBar({
         </li>
       </ul>
 
-      <div ref={ref} className="relative w-fit  bg-gray-100  rounded-lg p-3">
+      <div ref={ref} className="relative w-fit  bg-gray-100 rounded-lg p-3">
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
