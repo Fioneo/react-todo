@@ -1,8 +1,6 @@
-# React Todo App
+# Todo App
 
-A simple, modern Todo List built with **React** and styled using **Tailwind CSS**.
-
-Tasks are saved to `localStorage`, so they persist across page reloads.
+A simple todo app built with **React** and styled using **Tailwind CSS**.
 
 ## Live Demo
 
@@ -14,9 +12,6 @@ Tasks are saved to `localStorage`, so they persist across page reloads.
 - Mark as completed
 - Edit tasks
 - Delete tasks
-- Data persistence with localStorage
-- Fully responsive design
-- Icons powered by lucide-react
 
 ## Tech Stack
 
@@ -27,7 +22,7 @@ Tasks are saved to `localStorage`, so they persist across page reloads.
 ## Installation
 
 ```bash
-git clone https://github.com/Fioneo/react-todo.git
+git clone https://github.com/fioneo/react-todo.git
 cd react-todo
 npm install
 npm start
